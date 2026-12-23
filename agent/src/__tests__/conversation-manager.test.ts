@@ -185,7 +185,8 @@ describe("ConversationManager", () => {
     expect(t.queries[0].close).toHaveBeenCalled()
     expect(t.queries[0].received).toEqual([])
     expect(t.mgr.commands()).toEqual([{ name: "review", description: "Review", argumentHint: "" }])
-    expect(t.mgr.models().map((m) => m.value)).toEqual(["", "sonnet"])
+    expect(t.mgr.models().map((m) => m.value)).toEqual(["", "claude-sonnet-5-6", "claude-opus-5-6"])
+    expect(t.mgr.models().slice(1).map((m) => m.displayName)).toEqual(["Claude Sonnet 5.6", "Claude Opus 5.6"])
     expect(t.capsChanged).toHaveBeenCalledTimes(1)
     // a later session does not ask again
     t.mgr.send(SID, "hi", [])
@@ -217,7 +218,8 @@ describe("ConversationManager", () => {
     await until(() => t.capsChanged.mock.calls.length === 1)
     expect(t.mgr.models()).toEqual([
       { value: "", displayName: "Default", description: "Claude Code default" },
-      { value: "opus", displayName: "Opus", description: "o" },
+      { value: "claude-opus-5-6", displayName: "Claude Opus 5.6", description: "o" },
+      { value: "claude-sonnet-5-6", displayName: "Claude Sonnet 5.6", description: "s" },
     ])
     expect(t.mgr.commands()).toEqual([{ name: "compact", description: "Compact", argumentHint: "" }])
   })

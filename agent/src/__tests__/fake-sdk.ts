@@ -53,13 +53,15 @@ export function makeFakeSdk(turn: TurnScript, existing: Set<string> = new Set())
         close: handle.close,
         supportedModels: async () => [
           { value: "default", displayName: "Default (recommended)", description: "d" },
-          { value: "opus", displayName: "Opus", description: "o" },
+          { value: "claude-opus-5-6", displayName: "Claude Opus 5.6", description: "o" },
+          { value: "claude-sonnet-5-6", displayName: "Claude Sonnet 5.6", description: "s" },
         ],
         supportedCommands: async () => [{ name: "compact", description: "Compact", argumentHint: "" }],
         initializationResult: async () => ({
           models: [
             { value: "default", displayName: "Default (recommended)", description: "d" },
-            { value: "sonnet", displayName: "Sonnet", description: "s" },
+            { value: "claude-sonnet-5-6", displayName: "Claude Sonnet 5.6", description: "s" },
+            { value: "claude-opus-5-6", displayName: "Claude Opus 5.6", description: "o" },
           ],
           commands: [{ name: "review", description: "Review", argumentHint: "" }],
         }),

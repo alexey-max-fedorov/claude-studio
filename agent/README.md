@@ -79,7 +79,7 @@ From the repository root:
 pnpm install --frozen-lockfile
 pnpm test
 pnpm pack:agent
-pnpm verify:package dist/claude-studio-3.1.0.tgz
+pnpm verify:package dist/claude-studio-3.1.1.tgz
 ```
 
 Packing automatically rebuilds the protocol dependency and agent. The verification command installs the tarball in a disposable, production-only pnpm consumer with strict peers and automatic peer installation disabled. It checks package contents, the installed executable, protocol compatibility, native SDK initialization, project-skill loading, Origin rejection, and shutdown. It uses isolated settings and makes no model requests.
@@ -87,16 +87,16 @@ Packing automatically rebuilds the protocol dependency and agent. The verificati
 After merging the reviewed release changes and verifying the final artifacts, create and verify a signed release tag on the release commit:
 
 ```sh
-git tag -s v3.1.0 -m "Metatron 3.1.0"
-git tag -v v3.1.0
-git push origin v3.1.0
+git tag -s v3.1.1 -m "Metatron 3.1.1"
+git tag -v v3.1.1
+git push origin v3.1.1
 ```
 
 Publish the matching extension ZIP and verified agent tarball through GitHub Releases. For the stable npm release, authenticate in your terminal and publish the same tarball:
 
 ```sh
 npm login --registry=https://registry.npmjs.org/
-npm publish ./dist/claude-studio-3.1.0.tgz --tag latest --access public --registry=https://registry.npmjs.org/
+npm publish ./dist/claude-studio-3.1.1.tgz --tag latest --access public --registry=https://registry.npmjs.org/
 ```
 
 Use pnpm for installation, builds, tests, and packing. npm handles the interactive passkey approval for publishing. The package defaults to `next` when no release tag is supplied; stable releases explicitly select `latest`.

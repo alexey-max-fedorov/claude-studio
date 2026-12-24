@@ -376,4 +376,15 @@ describe("SidePanel", () => {
     expect(m.container.querySelector(".banner-cmd code")?.textContent).toBe("pnpm dlx claude-studio@3 --project /path/to/your/project")
   })
 
+  it("shows store installs a start command that allows their own origin", async () => {
+    const m = await mount()
+    const id = "knpkeoomdmfpbgoofoocidkbfppabobb"
+    ;(globalThis as any).chrome.runtime.id = id
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] })
+    act(() => m.ws.drop())
+    act(() => void vi.advanceTimersByTime(500))
+    act(() => FakeWS.last!.drop())
+    expect(m.container.querySelector(".banner-cmd code")?.textContent).toBe(`pnpm dlx claude-studio@3 --project /path/to/your/project --allow-origin chrome-extension://${id}`)
+  })
+
 })

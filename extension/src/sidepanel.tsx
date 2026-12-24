@@ -5,6 +5,7 @@ import { captureAttachment, startPicker, stopPicker } from "./lib/capture"
 import { AgentConnection, type ConnState } from "./lib/connection"
 import { basename, summarizeAttachment } from "./lib/format"
 import { ECHO_TIMEOUT_MS, prepareMessage, prepareSend, restoreDraft } from "./lib/outbox"
+import { startCommand } from "./lib/start-command"
 import { DEFAULT_SERVER_URL, KEYS, getLocal, getWindowScoped, removeLocal, setLocal, takePending, windowScoped } from "./lib/storage"
 import { relPath } from "./lib/tool-summary"
 import { initialTranscript, isEchoOf, transcriptReducer, type PermissionRequest, type TranscriptState } from "./lib/transcript"
@@ -21,7 +22,6 @@ import brand from "../../brand.json"
 import logo from "url:../assets/icon-128.png"
 import "./sidepanel.css"
 
-const START_CMD = "pnpm dlx claude-studio@3 --project /path/to/your/project"
 const MAX_ATTACHMENTS = 12
 const SESSION_PAGE = 30
 const HISTORY_MAX = 50
@@ -64,6 +64,7 @@ export interface OtherSession {
 export function SidePanel() {
   // Connection + agent state
   const [serverUrl, setServerUrl] = useState<string | null>(null)
+  const startCmd = startCommand(typeof chrome === "undefined" ? undefined : chrome.runtime?.id)
   const [conn, setConn] = useState<ConnState>("connecting")
   const [retryIn, setRetryIn] = useState<number | null>(null)
   const [hello, setHello] = useState<Extract<ServerMessage, { type: "hello" }> | null>(null)
@@ -705,8 +706,8 @@ export function SidePanel() {
             <strong>Agent not running.</strong> Start it:
           </div>
           <div className="banner-cmd">
-            <code>{START_CMD}</code>
-            <CopyButton text={START_CMD} />
+            <code>{startCmd}</code>
+            <CopyButton text={startCmd} />
           </div>
           <div className="banner-line dim">
             {retryIn ? `Retrying in ${Math.round(retryIn / 1000)}s. ` : ""}
